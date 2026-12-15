@@ -1,0 +1,19 @@
+<%- include("../partials/head") %>
+<body>
+    <%- include("../partials/header") %>
+    <% if (locals.type) { %>
+        <% if (type==="normal") { %>
+            <%- include("../partials/normal") %>
+        <% } else { %>
+            <%- include("../partials/special") %>
+       <% } %>
+    <% } %>
+
+    <% if (locals.games) { %>
+        <% games.forEach(game => { %> 
+            <div>Name: <%= game.name %></div>
+            <div>Type: <%= game.type %></div>
+        <% }) %>
+    <% } %>
+</body>
+</html>
